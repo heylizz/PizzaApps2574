@@ -1,47 +1,55 @@
 package com.example.pizzaapps2574
 
-import androidx.appcompat.app.AppCompatActivity
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 
 class HomeActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContentView(R.layout.activity_home)
 
-        // Ambil tombol dari layout
-        val btnAccount: Button = findViewById(R.id.btnAccount)
-        val btnMenu: Button = findViewById(R.id.btnMenu)
-        val btnTransaction: Button = findViewById(R.id.btnTransaction)
-        val btnReport: Button = findViewById(R.id.btnReport)
-
-        // Tampilkan fragment pertama saat activity dibuka
-        replaceFragment(AccountFragment())
-
-        // Saat tombol Account diklik
-        btnAccount.setOnClickListener {
-            replaceFragment(AccountFragment())
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.fragmentContainerView)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
         }
 
-        // Saat tombol Menu diklik
+        // Tombol menu bawah
+        val btnAccount = findViewById<Button>(R.id.btnAccount)
+        val btnMenu = findViewById<Button>(R.id.btnMenu)
+        val btnTransaction = findViewById<Button>(R.id.btnTransaction)
+        val btnReport = findViewById<Button>(R.id.btnReport)
+
+        // Default fragment pertama
+        replaceFragment(MenuFragment())
+
         btnMenu.setOnClickListener {
             replaceFragment(MenuFragment())
         }
 
-        // Saat tombol Transaction diklik
         btnTransaction.setOnClickListener {
             replaceFragment(TransactionFragment())
         }
 
-        // Saat tombol Report diklik
         btnReport.setOnClickListener {
             replaceFragment(ReportFragment())
         }
+
+        btnAccount.setOnClickListener {
+            // 👉 Ganti ke Activity Account
+            val intent = Intent(this, AccountActivity::class.java)
+            startActivity(intent)
+        }
     }
 
-    // Fungsi untuk mengganti fragment di container
     private fun replaceFragment(fragment: Fragment) {
         val fragmentManager = supportFragmentManager
         val fragmentTransaction = fragmentManager.beginTransaction()

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/card_display_order"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="4dp"
+    android:backgroundTint="#FFFFFF">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="8dp">
+
+        <!-- Nama menu -->
+        <TextView
+            android:id="@+id/textNamaMenu"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Pizza menu 1"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:textColor="#000000"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/imageMenu"
+            android:layout_marginEnd="8dp" />
+
+        <!-- Harga -->
+        <TextView
+            android:id="@+id/textHargaMenu"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Rp 85.000"
+            android:textSize="12sp"
+            android:textColor="#555555"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/textNamaMenu" />
+
+        <!-- Label Qty -->
+        <TextView
+            android:id="@+id/textTitleQty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Qty"
+            android:textSize="12sp"
+            android:textColor="#C62828"
+            android:textStyle="bold"
+            android:layout_marginTop="8dp"
+            app:layout_constraintStart_toEndOf="@id/textHargaMenu"
+            app:layout_constraintTop_toBottomOf="@id/textNamaMenu"
+            android:layout_marginStart="16dp" />
+
+        <!-- Tombol minus -->
+        <ImageButton
+            android:id="@+id/btnLess"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/custom_shape_rectangle"
+            android:padding="4dp"
+            android:contentDescription="Kurang"
+            android:src="@drawable/baseline_minus_24"
+            app:tint="#000000"
+            app:layout_constraintStart_toEndOf="@id/textTitleQty"
+            app:layout_constraintTop_toBottomOf="@id/textNamaMenu"
+            android:layout_marginTop="4dp" />
+
+        <!-- Jumlah -->
+        <TextView
+            android:id="@+id/textQtyMenu"
+            android:layout_width="36dp"
+            android:layout_height="28dp"
+            android:gravity="center"
+            android:text="1"
+            android:textSize="13sp"
+            android:background="@drawable/custom_shape_rectangle"
+            app:layout_constraintStart_toEndOf="@id/btnLess"
+            app:layout_constraintTop_toBottomOf="@id/textNamaMenu"
+            android:layout_marginTop="4dp"
+            android:layout_marginStart="4dp" />
+
+        <!-- Tombol plus -->
+        <ImageButton
+            android:id="@+id/btnMore"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginStart="4dp"
+            android:background="@drawable/custom_shape_rectangle"
+            android:padding="4dp"
+            android:contentDescription="Tambah"
+            android:src="@drawable/outline_add_24"
+            app:tint="#000000"
+            app:layout_constraintStart_toEndOf="@id/textQtyMenu"
+            app:layout_constraintTop_toBottomOf="@id/textNamaMenu"
+            android:layout_marginTop="4dp" />
+
+        <!-- Gambar menu -->
+        <ImageView
+            android:id="@+id/imageMenu"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:layout_marginEnd="8dp"
+            android:scaleType="centerCrop"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:srcCompat="@drawable/logo_pizza" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.cardview.widget.CardView>

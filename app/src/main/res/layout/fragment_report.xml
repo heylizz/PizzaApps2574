@@ -1,31 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
     android:padding="24dp"
-    android:background="#FAFAFA">
+    android:background="@android:color/white"
+    tools:context=".ReportFragment">
 
-    <ImageView
-        android:layout_width="120dp"
-        android:layout_height="120dp"
-        android:src="@drawable/ic_report"
-        android:contentDescription="Report Icon" />
-
+    <!-- Judul -->
     <TextView
+        android:id="@+id/txtReportTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Report Page"
+        android:text="Transaction Report"
         android:textSize="20sp"
         android:textStyle="bold"
-        android:layout_marginTop="16dp" />
+        android:layout_marginBottom="24dp" />
 
+    <!-- Total Transaction -->
     <TextView
+        android:id="@+id/txtTotalLabel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Laporan penjualan atau data akan muncul di sini."
-        android:textColor="#666666"
-        android:paddingTop="8dp"
-        android:textAlignment="center"/>
+        android:text="Total Transaction"
+        android:textSize="16sp"
+        android:layout_marginBottom="4dp" />
+
+    <TextView
+        android:id="@+id/txtTotalTransaction"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Rp 0"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="24dp" />
+
+    <!-- List Title -->
+    <TextView
+        android:id="@+id/txtListLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="List Transaction"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        android:layout_marginBottom="8dp" />
+
+    <!-- RecyclerView untuk daftar transaksi -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerReport"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:dividerHeight="8dp"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:listitem="@layout/item_transaction_report" />
+
 </LinearLayout>
